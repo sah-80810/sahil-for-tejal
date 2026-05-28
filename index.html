@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahil Agarwal — Social Media Manager (Self-Appointed)</title>
+  <style>
+    :root {
+      --pink: #ff6eb4;
+      --yellow: #ffe066;
+      --purple: #a259ff;
+      --bg: #0d0d0d;
+      --card: #1a1a2e;
+      --text: #f0f0f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background: radial-gradient(ellipse at center, #1a0533 0%, #0d0d0d 70%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '📱💅✨📸🔥😂👑🎯💯🫶';
+      position: absolute;
+      font-size: 2rem;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      padding: 2rem;
+      opacity: 0.07;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .badge {
+      background: var(--pink);
+      color: #000;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--pink), var(--yellow), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero .tagline {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      color: #aaa;
+      max-width: 500px;
+    }
+
+    .hero .tagline em {
+      color: var(--yellow);
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .cta {
+      margin-top: 2rem;
+      padding: 0.9rem 2.2rem;
+      background: var(--pink);
+      color: #000;
+      font-weight: 800;
+      font-size: 1rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 0 20px #ff6eb480;
+    }
+    .cta:hover { transform: scale(1.05); box-shadow: 0 0 35px #ff6eb4cc; }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      font-size: 0.8rem;
+      color: #555;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--pink);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      margin-bottom: 2rem;
+      line-height: 1.15;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 600px) { .about-grid { grid-template-columns: 1fr; } }
+
+    .about-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1px solid #ffffff10;
+    }
+    .about-card .emoji { font-size: 2rem; margin-bottom: 0.5rem; }
+    .about-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .about-card p { font-size: 0.9rem; color: #aaa; line-height: 1.6; }
+
+    /* ── SKILLS ── */
+    .skills-bg {
+      background: linear-gradient(180deg, #0d0d0d, #0d001a, #0d0d0d);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.2rem;
+      border: 1px solid #ffffff10;
+      text-align: center;
+    }
+    .skill-card .icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .skill-card h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .skill-card p { font-size: 0.75rem; color: #888; }
+
+    .skill-bar-wrap { margin-top: 0.6rem; background: #ffffff15; border-radius: 999px; height: 6px; }
+    .skill-bar { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--pink), var(--purple)); }
+
+    /* ── PORTFOLIO ── */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .post-card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #ffffff10;
+      transition: transform 0.2s;
+    }
+    .post-card:hover { transform: translateY(-4px); }
+
+    .post-img {
+      width: 100%;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+    .post-card .post-body { padding: 1rem; }
+    .post-card .platform {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--pink);
+      font-weight: 700;
+    }
+    .post-card h4 { font-size: 0.9rem; font-weight: 700; margin: 0.3rem 0; }
+    .post-card .stats { font-size: 0.75rem; color: #888; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-bg { background: linear-gradient(180deg, #0d0d0d, #0d001a, #0d0d0d); }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1px solid #ffffff10;
+    }
+    .testimonial-card .stars { color: var(--yellow); font-size: 0.9rem; margin-bottom: 0.6rem; }
+    .testimonial-card p { font-size: 0.9rem; line-height: 1.6; color: #ccc; font-style: italic; }
+    .testimonial-card .author { margin-top: 1rem; font-size: 0.8rem; font-weight: 700; color: var(--pink); }
+
+    /* ── PRICING ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .price-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 1.8rem;
+      border: 1px solid #ffffff10;
+      text-align: center;
+    }
+    .price-card.featured {
+      border-color: var(--pink);
+      box-shadow: 0 0 30px #ff6eb430;
+    }
+    .price-card .plan-name { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: #aaa; }
+    .price-card .price { font-size: 2.5rem; font-weight: 900; margin: 0.5rem 0; }
+    .price-card .price span { font-size: 0.9rem; font-weight: 400; color: #888; }
+    .price-card ul { list-style: none; margin: 1rem 0; text-align: left; }
+    .price-card ul li { font-size: 0.85rem; padding: 0.3rem 0; color: #bbb; }
+    .price-card ul li::before { content: '✓ '; color: var(--pink); font-weight: 700; }
+    .price-card .btn {
+      display: block;
+      margin-top: 1.2rem;
+      padding: 0.7rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-align: center;
+      background: #ffffff10;
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid #ffffff20;
+      transition: background 0.15s;
+    }
+    .price-card.featured .btn { background: var(--pink); color: #000; border-color: var(--pink); }
+    .price-card .btn:hover { opacity: 0.85; }
+
+    /* ── CONTACT ── */
+    .contact-wrap { text-align: center; }
+    .contact-wrap p { font-size: 1rem; color: #aaa; max-width: 500px; margin: 0 auto 2rem; line-height: 1.6; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.8rem;
+      color: #555;
+      border-top: 1px solid #ffffff08;
+    }
+    footer span { color: var(--pink); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      overflow: hidden;
+      background: var(--pink);
+      color: #000;
+      padding: 0.6rem 0;
+      font-weight: 800;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .marquee-inner {
+      display: inline-block;
+      animation: marquee 18s linear infinite;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="badge">Available for hire (by Tejal only)</div>
+    <h1>Sahil Agarwal</h1>
+    <p class="tagline">
+      Professional <em>vibe curator</em>, Bengaluru's finest thumb-stopper,<br/>
+      and your future social media manager.
+    </p>
+    <a href="#contact" class="cta">Hire Me Tejal 🙏</a>
+    <div class="scroll-hint">↓ scroll to be convinced ↓</div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-inner">
+      &nbsp;📸 REELS THAT HIT DIFFERENT &nbsp;•&nbsp; 🔥 CAPTIONS THAT SLAP &nbsp;•&nbsp; 📊 ANALYTICS I TOTALLY UNDERSTAND &nbsp;•&nbsp; 💅 AESTHETIC FEEDS ONLY &nbsp;•&nbsp; 🌆 BASED IN BENGALURU &nbsp;•&nbsp; 😂 MEMES WITH PURPOSE &nbsp;•&nbsp; 📸 REELS THAT HIT DIFFERENT &nbsp;•&nbsp; 🔥 CAPTIONS THAT SLAP &nbsp;•&nbsp; 📊 ANALYTICS I TOTALLY UNDERSTAND &nbsp;•&nbsp; 💅 AESTHETIC FEEDS ONLY &nbsp;•&nbsp; 🌆 BASED IN BENGALURU &nbsp;•&nbsp; 😂 MEMES WITH PURPOSE &nbsp;•&nbsp;
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">Who even is this guy</div>
+    <h2>A little about me 👋</h2>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="emoji">🌆</div>
+        <h3>Bengaluru Native</h3>
+        <p>Born and raised on filter coffee and startup dreams. I navigate Bengaluru traffic daily, which means I have infinite patience — perfect for managing your comment section.</p>
+      </div>
+      <div class="about-card">
+        <div class="emoji">📱</div>
+        <h3>Phone Addict (Professionally)</h3>
+        <p>I spend 12+ hours a day on my phone. My parents call it a problem. I call it market research. LinkedIn calls it "digital fluency."</p>
+      </div>
+      <div class="about-card">
+        <div class="emoji">✍️</div>
+        <h3>Caption Connoisseur</h3>
+        <p>I have written "vibes ✨" more times than I have said "thank you" in my life. This is a skill. I am a professional.</p>
+      </div>
+      <div class="about-card">
+        <div class="emoji">📈</div>
+        <h3>Growth Hacker*</h3>
+        <p>I once grew a meme page to 200 followers before getting bored and abandoning it. *Results may vary. Past performance is not indicative of future results.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <div class="skills-bg">
+    <section id="skills">
+      <div class="section-label">Hard skills, soft skills, questionable skills</div>
+      <h2>My Expertise 🧠</h2>
+      <div class="divider"></div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="icon">💬</div>
+          <h4>Caption Writing</h4>
+          <p>Can rhyme "vibe" with "tribe" on demand.</p>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:95%"></div></div>
+        </div>
+        <div class="skill-card">
+          <div class="icon">📸</div>
+          <h4>Instagram Strategy</h4>
+          <p>Post at 6pm, use 30 hashtags, pray.</p>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div>
+        </div>
+        <div class="skill-card">
+          <div class="icon">🎬</div>
+          <h4>Reels Ideation</h4>
+          <p>I watch 4hrs of reels daily. That's research.</p>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div>
+        </div>
+        <div class="skill-card">
+          <div class="icon">😂</div>
+          <h4>Meme Curation</h4>
+          <p>I know when a meme is dead 2 weeks before you.</p>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:99%"></div></div>
+        </div>
+        <div class="skill-card">
+          <div class="icon">📊</div>
+          <h4>Analytics</h4>
+          <p>I can stare at a dashboard and nod confidently.</p>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:40%"></div></div>
+        </div>
+        <div class="skill-card">
+          <div class="icon">🤝</div>
+          <h4>Influencer Outreach</h4>
+          <p>I follow people and wait for them to follow back.</p>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:70%"></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="section-label">Look what I made (in my head)</div>
+    <h2>Past Work 🎨</h2>
+    <div class="divider"></div>
+    <div class="portfolio-grid">
+      <div class="post-card">
+        <div class="post-img" style="background:#1a0030;">🧋</div>
+        <div class="post-body">
+          <div class="platform">Instagram</div>
+          <h4>"This boba hit different. You hit different." — a caption that carried the post</h4>
+          <div class="stats">❤️ 847 &nbsp;💬 32 &nbsp;📤 Viral in my friend group</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-img" style="background:#001a10;">🌿</div>
+        <div class="post-body">
+          <div class="platform">LinkedIn</div>
+          <h4>Rebranded a plant shop as a "wellness ecosystem." Nobody asked, but engagement tripled.</h4>
+          <div class="stats">👍 1.2K &nbsp;💬 "So inspiring!" ×89</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-img" style="background:#1a1000;">🌅</div>
+        <div class="post-body">
+          <div class="platform">Twitter / X</div>
+          <h4>Tweeted "Bengaluru sunsets are free therapy" and got 200 RTs. This is my life's peak.</h4>
+          <div class="stats">🔁 204 &nbsp;❤️ 811 &nbsp;📌 Pinned for 3 months</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-img" style="background:#1a001a;">🎵</div>
+        <div class="post-body">
+          <div class="platform">YouTube Shorts</div>
+          <h4>60-second reel of a cat sleeping to lofi music. 14K views. I don't own a cat.</h4>
+          <div class="stats">👀 14,229 &nbsp;👍 903 &nbsp;💬 "lol" ×340</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-img" style="background:#001a1a;">☕</div>
+        <div class="post-body">
+          <div class="platform">Instagram Stories</div>
+          <h4>This morning's coffee. Posted as "Monday motivation." People believed it.</h4>
+          <div class="stats">👁️ 412 &nbsp;❤️ 67 &nbsp;🔗 3 DMs saying "same bro"</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-img" style="background:#0d0d1a;">🎯</div>
+        <div class="post-body">
+          <div class="platform">Meme Page</div>
+          <h4>Built and abandoned @sahil_has_wifi — a page about being perpetually online in Bengaluru.</h4>
+          <div class="stats">👥 200 followers &nbsp;📉 Abandoned at peak</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <div class="testimonials-bg">
+    <section id="testimonials">
+      <div class="section-label">What people (allegedly) said</div>
+      <h2>Testimonials 🌟</h2>
+      <div class="divider"></div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Sahil wrote a caption for my street food stall and it said 'street food but make it fashion.' I don't know what that means but orders went up 40%."</p>
+          <div class="author">— Ramesh, Street Food Vendor, Koramangala</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★☆</div>
+          <p>"He posted at exactly the wrong time every week and somehow it still worked. I'm convinced he's doing dark magic. One star off because he spelt my name wrong in a story."</p>
+          <div class="author">— Priya S., Small Business Owner</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"I hired him to manage my LinkedIn. He turned my career update into a whole 'journey' post. I cried reading it. I don't know why. He's dangerous."</p>
+          <div class="author">— Anonymous Tech Bro, Whitefield</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★☆☆</div>
+          <p>"He asked me if my brand was more 'chaotic good or lawful aesthetic.' I didn't understand the question. My engagement is up 60% so I'm not asking follow-ups."</p>
+          <div class="author">— Meera, Yoga Instructor</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="section-label">Transparent, honest, negotiable</div>
+    <h2>Pricing (for Tejal specifically) 💸</h2>
+    <div class="divider"></div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="plan-name">The "Just Try It" Plan</div>
+        <div class="price">Free <span>/ month</span></div>
+        <ul>
+          <li>1 post per week</li>
+          <li>Captions featuring "vibe" x3</li>
+          <li>Hashtags copied from Google</li>
+          <li>Response time: "eventually"</li>
+          <li>Reporting: "trust me bro"</li>
+        </ul>
+        <a href="#contact" class="btn">Sounds Good</a>
+      </div>
+      <div class="price-card featured">
+        <div class="plan-name">⭐ The Tejal Special</div>
+        <div class="price">Chai <span>/ month</span></div>
+        <ul>
+          <li>Daily posts + stories</li>
+          <li>Custom meme strategy</li>
+          <li>Captions reviewed twice</li>
+          <li>Available on WhatsApp 24/7</li>
+          <li>Genuine creative effort*</li>
+          <li>*On most days</li>
+        </ul>
+        <a href="#contact" class="btn">Yes, This One 🫶</a>
+      </div>
+      <div class="price-card">
+        <div class="plan-name">The "Enterprise" Plan</div>
+        <div class="price">₹0 <span>+ snacks</span></div>
+        <ul>
+          <li>Everything above</li>
+          <li>Reel ideas at 2am</li>
+          <li>Trend-hopping within 24hrs</li>
+          <li>Analytics deck (in Canva)</li>
+          <li>Existential captions included</li>
+        </ul>
+        <a href="#contact" class="btn">Let's Discuss</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="skills-bg">
+    <section id="contact">
+      <div class="contact-wrap">
+        <div class="section-label">Let's make it official</div>
+        <h2>Tejal, just say yes. 🙏</h2>
+        <div class="divider" style="margin: 0 auto 1.5rem;"></div>
+        <p>
+          Based in Bengaluru. Available immediately. Willing to relocate to your DMs.
+          Let's build something great together — or at least something with good engagement.
+        </p>
+        <a href="mailto:sahil@socialmedia.vibes" class="cta">📩 Hire Sahil</a>
+        <p style="margin-top:1.5rem; font-size:0.8rem; color:#555;">
+          (No actual email configured. Please just text him.)
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Sahil Agarwal, Bengaluru. Made with <span>♥</span>, questionable confidence, and 3 cups of filter coffee.</p>
+    <p style="margin-top:0.4rem;">This portfolio was made as a joke. The offer to be your social media manager is <span>100% real</span>.</p>
+  </footer>
+
+</body>
+</html>
